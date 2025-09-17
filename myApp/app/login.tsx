@@ -1,39 +1,69 @@
-import { View, Text, TextInput, StyleSheet } from 'react-native';
 import { useState } from 'react';
-import { Link } from 'expo-router';
+import { Button ,View, Text, TextInput, StyleSheet, Alert,Platform } from 'react-native';
+import { supabase} from '../libreria/Supabase'
+import { Link, router } from 'expo-router';
 
 export default function LoginScreen() {
-  const [usuario, setUsuario] = useState('');
-  const [contrasena, setContrasena] = useState('');
+  const [usuario, setUsuario] = useState('')
+  const [contrasena, setContrasena] = useState('')
+  const [loading, setLoading] = useState(false)
 
+  //COMPARACIONES  
+
+  async function iniciarSesion() {
+    setLoading(true)
+    const { error } = await supabase.auth.signInWithPassword({
+      email: usuario,
+      password: contrasena,
+    })
+    if (error) {
+      if (Platform.OS === "web") {
+        alert(error.message)
+      } else {
+        Alert.alert(error.message)
+      }
+    } 
+    router.push('/MapaInteractivo')
+    setLoading(false)
+  }
+
+
+
+  //ESTRUCTURA DE LA PAGINA LOGIN
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Iniciar Sesión</Text>
       <TextInput
         style={styles.input}
-        placeholder="Usuario"
+        onChangeText={(text) => setUsuario(text)}
         value={usuario}
-        onChangeText={setUsuario}
+        placeholder="Usuario"
       />
       <TextInput
         style={styles.input}
         placeholder="Contraseña"
         secureTextEntry
+        onChangeText={(text) => setContrasena(text)}
         value={contrasena}
-        onChangeText={setContrasena}
       />
+      <View style={styles.button}>
+        <Button title="iniciar Sesion" disabled={loading} onPress={() => iniciarSesion()} />
+      </View>
+
       <Link href="/registro" style={styles.link}>
         ¿No tienes cuenta? Regístrate
       </Link>
     </View>
-  );
+  )
 }
+
+//ESTILOS
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',     
-    alignItems: 'center',         
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingHorizontal: 20,
     backgroundColor: '#fff'
   },
@@ -56,5 +86,8 @@ const styles = StyleSheet.create({
     color: '#3F51B5',
     marginTop: 10,
     textAlign: 'center'
+  },
+  button:{
+    width:'15%',
   }
 });
