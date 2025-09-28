@@ -22,6 +22,9 @@ export default function LoginScreen() {
         value={contrasena}
         onChangeText={setContrasena}
       />
+      {/* Botón de inicio de sesión */}
+    <button onClick={() => {/* Lógica de inicio de sesión */}}>Iniciar Sesión</button>
+      {/* Enlace a la pantalla de registro */}
       <Link href="/registro" style={styles.link}>
         ¿No tienes cuenta? Regístrate
       </Link>
