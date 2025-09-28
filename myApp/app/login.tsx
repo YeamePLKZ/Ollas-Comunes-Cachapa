@@ -1,14 +1,35 @@
-import { View, Text, TextInput, StyleSheet, AppState, Alert, Button, Platform, Linking } from 'react-native';
+import { View, Text, TextInput, StyleSheet, AppState, Alert, Button, Platform } from 'react-native';
 import { useState } from 'react';
 import { supabase } from '../libreria/supabase'
 import { Link } from 'expo-router';
 
+
+//Estructura de la pagina
+export default function LoginScreen() {
+  //constantes
 const [correo, setCorreo] = useState('');
 const [contrasena, setContrasena] = useState('');
 const [cargando, setCarga] = useState(false);
 
-//Estructura de la pagina
-export default function LoginScreen() {
+//supa base nos dio por defecto las funciones para el login(signInWithPasword), podemos validar esto en la documentacion auth de supa
+
+async function IngresaConEmail() {
+  setCarga(true)
+  const { data: { session }, error } = await supabase.auth.signInWithPassword({
+    email: correo,
+    password: contrasena,
+  })
+  
+  if (error) {
+    if (Platform.OS === "web") {
+      alert(`No pudo iniciar sesion debido a:${error.message}`)
+    } else {
+      Alert.alert(`No pudo iniciar sesion debido a:${error.message}`)
+    }
+  }
+  setCarga(false)
+}
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Iniciar Sesión</Text>
@@ -41,24 +62,6 @@ AppState.addEventListener('change', (state) => {
     supabase.auth.stopAutoRefresh()
   }
 })
-
-//supa base nos dio por defecto las funciones para el login(signInWithPasword), podemos validar esto en la documentacion auth de supa
-
-async function IngresaConEmail() {
-  setCarga(true)
-  const { data: { session }, error } = await supabase.auth.signInWithPassword({
-    email: correo,
-    password: contrasena,
-  })
-  if (error) {
-    if (Platform.OS === "web") {
-      alert(`No pudo iniciar sesion debido a:${error.message}`)
-    } else {
-      Alert.alert(`No pudo iniciar sesion debido a:${error.message}`)
-    }
-  }
-  setCarga(false)
-}
 
 
 //Estilos(Repito: Busquen factores comunes entre los estilos, si podemos reutilizar algo mejo)

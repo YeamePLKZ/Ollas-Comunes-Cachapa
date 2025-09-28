@@ -3,14 +3,46 @@ import { useState } from 'react';
 import { supabase } from '../libreria/supabase';
 import { Link } from 'expo-router';
 
-//constantes
-const [nombre, setNombre] = useState('');
-const [correo, setCorreo] = useState('');
-const [contrasena, setContrasena] = useState('');
-const [cargando, setCarga] = useState(false);
 
 //estructura de la pagina
 export default function RegistroScreen() {
+  //constantes
+  const [nombre, setNombre] = useState('');
+  const [correo, setCorreo] = useState('');
+  const [contrasena, setContrasena] = useState('');
+  const [cargando, setCarga] = useState(false);
+
+  //consumo de api con la funcion por defecto de supa
+  async function RegistrateConEmail() {
+    setCarga(true);
+    const {
+      data: { session },
+      error,
+    } = await supabase.auth.signUp({
+      email: correo,
+      password: contrasena,
+      options: {
+        emailRedirectTo: '/Bienvenido'
+      }
+    })
+
+    if (error) {
+      if (Platform.OS === "web") {
+        alert(`no se pudo iniciar secion ${error.message}`)
+      } else {
+        Alert.alert(error.message)
+      }
+    }
+
+    //Verificacion porcorreo correo
+    if (!session && Platform.OS === "web") {
+      alert('Mira tu correo y verificate entrando al link!')
+    } else {
+      Alert.alert('Mira tu correo y verificate entrando al link!')
+    }
+    setCarga(false);
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Registro</Text>
@@ -41,36 +73,6 @@ export default function RegistroScreen() {
   );
 }
 
-//consumo de api con la funcion por defecto de supa
-async function RegistrateConEmail() {
-  setCarga(true);
-  const {
-    data: { session },
-    error,
-  } = await supabase.auth.signUp({
-    email: correo,
-    password: contrasena,
-    options: {
-      emailRedirectTo: '/Bienvenido'
-    }
-  })
-
-  if (error) {
-    if (Platform.OS === "web") {
-      alert(`no se pudo iniciar secion ${error.message}`)
-    } else {
-      Alert.alert(error.message)
-    }
-  }
-
-  //Verificacion porcorreo correo
-  if (!session && Platform.OS === "web") {
-    alert('Mira tu correo y verificate entrando al link!')
-  } else {
-    Alert.alert('Mira tu correo y verificate entrando al link!')
-  }
-  setCarga(false);
-}
 
 
 //estilos. (Tenemos que cambiar esto a un archivo css main si es posible para no tener codigo duplicado)

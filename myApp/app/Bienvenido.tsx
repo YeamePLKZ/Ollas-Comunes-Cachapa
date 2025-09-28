@@ -25,54 +25,14 @@ const Bienvenida = () => {
 };
 
 const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-    resizeMode: 'cover',
-    width: '100%', 
-    height: '100%', 
-    justifyContent: 'center',
-  },
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    width: '100%', 
-    height: '100%', 
-    
-  },
-  logoContainer: {
-    position: 'absolute', 
-    top: 50, 
-    left: 20, 
-    zIndex: 1, 
-  },
-  logo: {
-    width: 100, 
-    height: 100, 
-    resizeMode: 'contain',
-  },
-  contentContainer: {
-    flex: 1, 
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: 'white',
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  button: {
-    backgroundColor: 'orange', 
-    paddingVertical: 12,
-    paddingHorizontal: 30,
-    borderRadius: 25,
-  },
-  buttonText: {
-    color: 'white', 
-    fontSize: 18,
-    fontWeight: 'bold',
-  },
+  background: {flex: 1,resizeMode: 'cover',width: '100%', height: '100%', justifyContent: 'center',},
+  overlay: {flex: 1,backgroundColor: 'rgba(0,0,0,0.5)',width: '100%', height: '100%'},
+  logoContainer: {position: 'absolute', top: 50, left: 20, zIndex: 1, },
+  logo: {width: 100, height: 100, resizeMode: 'contain',},
+  contentContainer: {flex: 1, justifyContent: 'center',alignItems: 'center',},
+  title: {fontSize: 32,fontWeight: 'bold',color: 'white',marginBottom: 20,textAlign: 'center',},
+  button: {backgroundColor: 'orange', paddingVertical: 12,paddingHorizontal: 30,borderRadius: 25,},
+  buttonText: {color: 'white', fontSize: 18,fontWeight: 'bold',},
 });
 
 export default Bienvenida;
