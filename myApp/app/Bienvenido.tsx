@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, ImageBackground, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { router } from 'expo-router';
 
-const Bienvenido = () => {
+const Bienvenida = () => {
   const handlePress = () => {
     router.push('/login');
   };
@@ -10,12 +10,9 @@ const Bienvenido = () => {
   return (
     <ImageBackground source={require('../assets/olla1.jpg')} style={styles.background}>
       <View style={styles.overlay}>
-        {/* Logo container */}
         <View style={styles.logoContainer}>
           <Image source={require('../assets/logo gl.png')} style={styles.logo} />
         </View>
-
-        {/* Content container */}
         <View style={styles.contentContainer}>
           <Text style={styles.title}>Bienvenido Olla Común</Text>
           <TouchableOpacity style={styles.button} onPress={handlePress}>
@@ -78,4 +75,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Bienvenido;
+export default Bienvenida;

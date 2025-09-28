@@ -10,5 +10,5 @@
     "types": ["react-native", "webpack-env"],
     "skipLibCheck": true
   },
-  "include": ["app", "components", "App.tsx"]
+  "include": ["app", "components", "App.tsx", "app/Bienvenido.tsx"]
 }
